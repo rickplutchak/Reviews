@@ -9,12 +9,85 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
+    .reviews-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      height: 100px;
+    }
+
+    .reviews-header > .brand-image {
+      grid-column: 2;
+    }
+
+    .reviews-header > .brand-image img {
+      width: auto;
+      height: 84px;
+      object-position: center;
+    }
+
+    .reviews-header > .nav,
+    .reviews-header > .menu-toggle {
+      grid-column: 3;
+      justify-self: end;
+    }
+
+    @media (max-width: 1080px) {
+      .reviews-header > .nav {
+        grid-column: auto;
+        justify-self: stretch;
+        top: 100%;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .reviews-header {
+        height: 78px;
+      }
+
+      .reviews-header > .brand-image img {
+        height: 64px;
+      }
+    }
+
+    .reviews .reviews-inner {
+      max-width: 64rem;
+    }
+
+    .reviews .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1rem, 2.5vw, 1.75rem);
+      align-items: start;
+    }
+
+    .reviews .review-card {
+      padding: clamp(1.25rem, 3vw, 2rem);
+      background: #151515;
+      border: 1px solid #383735;
+      border-radius: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .reviews .reviews-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .reviews .review-stars {
+      margin-bottom: 0.65rem;
+    }
+
+    .reviews .review-card blockquote {
+      line-height: 1.75;
+    }
+
     .review-card .review-title {
       margin: 0 0 12px;
       color: var(--ink);
       font-size: 1.2rem;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.4;
+      letter-spacing: normal;
       overflow-wrap: anywhere;
     }
 
@@ -25,10 +98,23 @@
       line-height: 1.45;
       overflow-wrap: anywhere;
     }
+  
+    .footer {grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); align-items:start; gap:24px;}
+    .footer > .footer-brand {grid-column:2; grid-row:1; justify-self:center;}
+    .footer > .footer-brand img {width:245px; max-width:100%; height:auto; max-height:90px; object-position:center;}
+    .footer > .footer-links {grid-column:1; grid-row:2;}
+    .footer > .footer-legal {grid-column:2 / 4; grid-row:2; justify-self:end; width:100%; max-width:510px; font-size:12px; color:#aaa;}
+    .footer .wmg-logo {float:right; width:150px; max-width:38%; height:auto; margin:4px 0 12px 18px;}
+    @media(max-width:720px) {
+      .footer {grid-template-columns:minmax(0,1fr);}
+      .footer > .footer-brand,.footer > .footer-links,.footer > .footer-legal {grid-column:1; grid-row:auto;}
+      .footer > .footer-links {justify-content:center;}
+      .footer > .footer-legal {justify-self:center;}
+    }
   </style>
 </head>
 <body>
-<header class="site-header"><a class="brand brand-image" href="https://monepro.com/" aria-label="Monepro home"><img src="assets/monepro-signature-logo.png" alt="Rick Plutchak — Monepro.com"></a>
+<header class="site-header reviews-header"><a class="brand brand-image" href="https://monepro.com/" aria-label="Monepro home"><img src="assets/monepro-signature-logo.png" alt="Rick Plutchak — Monepro.com"></a>
   <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
   <nav class="nav"><a href="https://monepro.com/">Home</a><a href="reviews.html" aria-current="page">Reviews</a><a href="https://rickplutchak.zipforhome.com/" target="_blank" rel="noopener">Apply / Client Login</a></nav>
 </header>
@@ -296,7 +382,7 @@
     </div>
   </div>
 </main>
-<footer class="footer"><a class="brand footer-brand brand-image" href="https://monepro.com/"><img src="assets/monepro-signature-logo.png" alt="Rick Plutchak — Monepro.com"></a><div class="footer-links"><a href="https://monepro.com/">Home</a><a href="reviews.html" aria-current="page">Reviews</a></div><div class="footer-legal"><img class="wmg-logo" src="assets/wmg-mortgage-logo.png" alt="WMG Mortgage"><br><br>© <span id="year"></span> Monepro. All rights reserved.<br><br><b>WESTLAKE MORTGAGE GROUP</b><br>Individual MLO NMLS ID: 333242<br>Company NMLS ID: 339870<br>2659 Townsgate Rd., Suite 115, Westlake Village, CA 91361<br><a href="tel:+18055010104">(805) 501-0104</a> · <a href="mailto:Rickyp@Monepro.com">Rickyp@Monepro.com</a><br><br>Loan programs are subject to eligibility, underwriting, property approval, and applicable guidelines. This website is for general informational purposes only and is not a commitment to lend. NMLS and California licensing disclosures, privacy notice, terms, and required advertising language must be reviewed and confirmed for accuracy before launch. Equal Housing Opportunity.</div></footer>
+<footer class="footer"><a class="brand footer-brand brand-image" href="https://monepro.com/"><img src="assets/monepro-signature-logo.png" alt="Rick Plutchak — Monepro.com"></a><div class="footer-links"><a href="https://monepro.com/">Home</a><a href="reviews.html" aria-current="page">Reviews</a></div><div class="footer-legal">© <span id="year"></span> Monepro. All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.png" alt="WMG Mortgage"><b>WESTLAKE MORTGAGE GROUP</b><br>Individual MLO NMLS ID: 333242<br>Company NMLS ID: 339870<br>2659 Townsgate Rd., Suite 115, Westlake Village, CA 91361<br><a href="tel:+18055010104">(805) 501-0104</a> · <a href="mailto:Rickyp@Monepro.com">Rickyp@Monepro.com</a><br><br>Loan programs are subject to eligibility, underwriting, property approval, and applicable guidelines. This website is for general informational purposes only and is not a commitment to lend. NMLS and California licensing disclosures, privacy notice, terms, and required advertising language must be reviewed and confirmed for accuracy before launch. Equal Housing Opportunity.</div></footer>
 <script src="script.js"></script>
 </body>
 </html>
