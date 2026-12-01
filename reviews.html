@@ -9,45 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .reviews-header {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      height: 100px;
-    }
-
-    .reviews-header > .brand-image {
-      grid-column: 2;
-    }
-
-    .reviews-header > .brand-image img {
-      width: auto;
-      height: 84px;
-      object-position: center;
-    }
-
-    .reviews-header > .nav,
-    .reviews-header > .menu-toggle {
-      grid-column: 3;
-      justify-self: end;
-    }
-
-    @media (max-width: 1080px) {
-      .reviews-header > .nav {
-        grid-column: auto;
-        justify-self: stretch;
-        top: 100%;
-      }
-    }
-
-    @media (max-width: 650px) {
-      .reviews-header {
-        height: 78px;
-      }
-
-      .reviews-header > .brand-image img {
-        height: 64px;
-      }
-    }
+    .site-header.reviews-header {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;height:auto;min-height:0;padding:24px 16px;background:#050505;border-bottom:1px solid #292929;position:relative;}
+    .reviews-header > .brand-image {display:flex;justify-content:center;margin:0 auto;max-width:100%;}
+    .reviews-header > .brand-image img {width:auto;height:84px;max-width:100%;object-fit:contain;}
+    .reviews-top-nav {display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0;max-width:1160px;}
+    .reviews-top-nav a {display:inline-block;border:1px solid #8b7449;border-radius:6px;padding:9px 15px;text-decoration:none;color:#e4cc96;font-size:14px;line-height:1.6;transition:background .2s,color .2s;}
+    .reviews-top-nav a:hover,.reviews-top-nav a:focus-visible {background:#30291d;color:#f6dfaa;}
+    .reviews-top-nav a:last-child {background:#c9aa6b;color:#101010;font-weight:700;}
+    .reviews-top-nav a:last-child:hover,.reviews-top-nav a:last-child:focus-visible {background:#e4cc96;}
+    @media(max-width:650px){.reviews-header > .brand-image img{height:64px}.reviews-top-nav{gap:8px}.reviews-top-nav a{padding:8px 11px;}}
 
     .reviews .reviews-inner {
       max-width: 64rem;
@@ -98,25 +68,11 @@
       line-height: 1.45;
       overflow-wrap: anywhere;
     }
-  
-    .footer {grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); align-items:start; gap:24px;}
-    .footer > .footer-brand {grid-column:2; grid-row:1; justify-self:center;}
-    .footer > .footer-brand img {width:245px; max-width:100%; height:auto; max-height:90px; object-position:center;}
-    .footer > .footer-links {grid-column:1; grid-row:2;}
-    .footer > .footer-legal {grid-column:2 / 4; grid-row:2; justify-self:end; width:100%; max-width:510px; font-size:12px; color:#aaa;}
-    .footer .wmg-logo {float:right; width:150px; max-width:38%; height:auto; margin:4px 0 12px 18px;}
-    @media(max-width:720px) {
-      .footer {grid-template-columns:minmax(0,1fr);}
-      .footer > .footer-brand,.footer > .footer-links,.footer > .footer-legal {grid-column:1; grid-row:auto;}
-      .footer > .footer-links {justify-content:center;}
-      .footer > .footer-legal {justify-self:center;}
-    }
   </style>
 </head>
 <body>
 <header class="site-header reviews-header"><a class="brand brand-image" href="https://monepro.com/" aria-label="Monepro home"><img src="assets/monepro-signature-logo.png" alt="Rick Plutchak — Monepro.com"></a>
-  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-  <nav class="nav"><a href="https://monepro.com/">Home</a><a href="reviews.html" aria-current="page">Reviews</a><a href="https://rickplutchak.zipforhome.com/" target="_blank" rel="noopener">Apply / Client Login</a></nav>
+  <nav aria-label="Main navigation" class="reviews-top-nav"><a href="https://monepro.com/">Home</a><a href="https://rickplutchak.github.io/mortgage-calculator/">Mortgage Calculator</a><a href="https://monepro.com/#solutions">Loan Solutions</a><a href="https://monepro.com/#faqs">FAQs</a><a href="https://rickplutchak.github.io/California-Conforming-Loan-limits/">2027 Conforming Loan Limits</a><a aria-current="page" href="reviews.html">Client Reviews</a><a href="https://rickplutchak.zipforhome.com/">Apply / Client Login</a></nav>
 </header>
 <main class="reviews section-pad">
   <div class="reviews-inner">
@@ -382,7 +338,7 @@
     </div>
   </div>
 </main>
-<footer class="footer"><a class="brand footer-brand brand-image" href="https://monepro.com/"><img src="assets/monepro-signature-logo.png" alt="Rick Plutchak — Monepro.com"></a><div class="footer-links"><a href="https://monepro.com/">Home</a><a href="reviews.html" aria-current="page">Reviews</a></div><div class="footer-legal">© <span id="year"></span> Monepro. All rights reserved.<br><br><img class="wmg-logo" src="assets/wmg-mortgage-logo.png" alt="WMG Mortgage"><b>WESTLAKE MORTGAGE GROUP</b><br>Individual MLO NMLS ID: 333242<br>Company NMLS ID: 339870<br>2659 Townsgate Rd., Suite 115, Westlake Village, CA 91361<br><a href="tel:+18055010104">(805) 501-0104</a> · <a href="mailto:Rickyp@Monepro.com">Rickyp@Monepro.com</a><br><br>Loan programs are subject to eligibility, underwriting, property approval, and applicable guidelines. This website is for general informational purposes only and is not a commitment to lend. NMLS and California licensing disclosures, privacy notice, terms, and required advertising language must be reviewed and confirmed for accuracy before launch. Equal Housing Opportunity.</div></footer>
-<script src="script.js"></script>
+<footer class="footer"><a class="brand footer-brand brand-image" href="https://monepro.com/"><img src="assets/monepro-signature-logo.png" alt="Rick Plutchak — Monepro.com"></a><div class="footer-links"><a href="https://monepro.com/">Home</a><a href="reviews.html" aria-current="page">Reviews</a></div><div class="footer-legal"><img class="wmg-logo" src="assets/wmg-mortgage-logo.png" alt="WMG Mortgage"><br><br>© <span id="year"></span> Monepro. All rights reserved.<br><br><b>WESTLAKE MORTGAGE GROUP</b><br>Individual MLO NMLS ID: 333242<br>Company NMLS ID: 339870<br>2659 Townsgate Rd., Suite 115, Westlake Village, CA 91361<br><a href="tel:+18055010104">(805) 501-0104</a> · <a href="mailto:Rickyp@Monepro.com">Rickyp@Monepro.com</a><br><br>Loan programs are subject to eligibility, underwriting, property approval, and applicable guidelines. This website is for general informational purposes only and is not a commitment to lend. NMLS and California licensing disclosures, privacy notice, terms, and required advertising language must be reviewed and confirmed for accuracy before launch. Equal Housing Opportunity.</div></footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
